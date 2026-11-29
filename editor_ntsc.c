@@ -443,6 +443,7 @@ int gabagecollect1(void){
 		cursorbp=cursorbp->prev;
 		cursorix=cursorbp->n;
 	}
+asm volatile("nop");
 	//画面左上位置がバッファの先頭にある場合、前のバッファの最後尾に変更
 	//（ただし先頭バッファの場合を除く）
 	while(disptopix==0 && disptopbp->prev!=NULL){

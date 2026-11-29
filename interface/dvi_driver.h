@@ -60,6 +60,7 @@ void set_videomode(unsigned char m, unsigned char *gvram); //ビデオモード�
 void set_lcdalign(unsigned char align); // Dummy
 void ntsc_changeclock(int s);
 void set_gvram(uint8_t *gvram_draw,uint8_t *gvram_disp);
+void hdmi_sound(uint32_t f);
 
 extern volatile uint16_t drawcount;
 extern uint8_t TVRAM[]; // Textビデオメモリ

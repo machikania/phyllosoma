@@ -147,6 +147,7 @@ void musicint(void){
 					pwm_set_enabled(AUDIO_SLICE, false);
 				}
 				usb_gamepad(i);
+				hdmi_sound(i);
 				if ((--g_soundwait)<=0) {
 					g_soundstart++;
 					if (g_soundstart==g_soundend || 31<g_soundstart) {
@@ -184,6 +185,7 @@ void musicint(void){
 					pwm_set_enabled(AUDIO_SLICE, false);
 				}
 				usb_gamepad(i);
+				hdmi_sound(i);
 				if ((--g_musicwait)<=0) {
 					g_musicstart++;
 					g_musicstart&=31;
@@ -196,6 +198,7 @@ void musicint(void){
 			} else {
 				pwm_set_enabled(AUDIO_SLICE, false);
 				usb_gamepad(0xffff);
+				hdmi_sound(0);
 			}
 			break;
 		case SOUND_MODE_WAVE:
@@ -254,6 +257,8 @@ void stop_music(void){
 	pwm_set_enabled(AUDIO_SLICE, false);
 	// Reset counter
 	pwm_set_counter(AUDIO_SLICE, 0);
+	// Write silence to the HDMI audio ring.
+	hdmi_sound(0);
 	// Close WAVE file
 	if (g_fhandle) f_close(g_fhandle);
 	g_fhandle=0;
