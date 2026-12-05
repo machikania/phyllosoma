@@ -115,7 +115,17 @@ static void __not_in_flash_func(dvi_scanbuf_palette)() {
 		tmds_encode_data_channel_16bpp(scanline_buf, tmdsbuf + 2 * X_RES, X_RES, DVI_16BPP_RED_MSB,   DVI_16BPP_RED_LSB  );
 	}
 	queue_add_blocking_u32(&dvi0.q_tmds_valid, &tmdsbuf);
-	request_core1_callback_at(dvi_scanbuf_palette,time_us_32()+1+((scanline&3)==0));
+	if (2<=queue_get_level(&dvi0.q_tmds_valid)) {
+		// The queue contains 2 or more video lines
+		// There is still time before the construction of the next line
+		// The 40-width mode requires the next call in 35 micro seconds or less 
+		// The 80-width mode requires the next call in 27 micro seconds or less 
+		request_core1_callback_at(dvi_scanbuf_palette,time_us_32()+ (videomode == VMODE_MONOTEXT ? 26:34) );
+	} else {
+		// The queue contains only a video line
+		// The construction of the next line must be done as soon as possible
+		request_core1_callback_at(dvi_scanbuf_palette,time_us_32()+1);
+	}
 }
 
 void set_palette(unsigned char c,unsigned char b,unsigned char r,unsigned char g){
