@@ -2762,7 +2762,7 @@ void control_code_process(unsigned char k,unsigned char sh){
 	}
 }
 //テキストエディター本体
-void texteditor(void){
+void texteditor(unsigned char* startfile){
 	unsigned char k1,k2,sh;
 	FIL Fil;	 /* File object needed for each open file */
 	FRESULT fr;
@@ -2782,8 +2782,26 @@ void texteditor(void){
 	cwdpath[0]='/'; //カレントディレクトリをルートに設定
 	cwdpath[1]=0;
 
+	//ファイル指定あれば読み込む
+	if(startfile){
+		while(1){
+			if(f_chdir(cwdpath)==FR_OK && loadtextfile(startfile)==0){
+				strcpy(currentfile,startfile);
+				break;
+			}
+			setcursorcolor(COLOR_ERRORTEXT);
+			printstr("Cannot Load ");
+			printstr(cwdpath);
+			printstr(startfile);
+			printchar('\n');
+			if(filesystemretry()) break; //リトライを促す、あきらめたら抜ける
+		}
+		setcursorcolor(COLOR_NORMALTEXT);
+		printstr((unsigned char *)Message1); //Hit Any Key
+		inputchar(); //1文字入力待ち
+	}
 	//実行時生成一時ファイルがあった場合は読み込む
-	if(f_open(&Fil, WORKDIRFILE, FA_READ)==FR_OK){
+	else if(f_open(&Fil, WORKDIRFILE, FA_READ)==FR_OK){
 		f_gets(cwdpath, PATHNAMEMAX, &Fil);
 		f_close(&Fil);
 		if(f_chdir(cwdpath)==FR_OK && loadtextfile(TEMPFILENAME)==0){

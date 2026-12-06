@@ -39,7 +39,7 @@ void post_inifile(void){
 	connect2pc();
 }
 
-void pre_fileselect(void){
+void pre_fileselect(unsigned char* str){
 	// Do nothing
 }
 

@@ -80,6 +80,8 @@ void read_ini(void){
 			g_reset_at_end=0;
 		} else if (!strncmp(str,"RESETATEND",10)) {
 			g_reset_at_end=1;
+		} else if (!strncmp(str,"EDITORATEND",11)) {
+			g_reset_at_end=2;
 		} else if (!strncmp(str,"STARTWAIT=",10)) {
 			sscanf(str+10,"%d",&g_wait_at_begin);
 			if (g_wait_at_begin<500) g_wait_at_begin=500;
@@ -169,7 +171,7 @@ int main() {
 		str=&g_autoexec[0];
 	} else {
 		// Open text editor if USB keyboard mode
-		pre_fileselect();
+		pre_fileselect(NULL);
 		// Open file selector
 		str=fileselect();
 	}
@@ -199,9 +201,20 @@ int main() {
 	}
 	// Show dump
 	//dump_variables();
+	// Reset, editor, or infinite loop
+	switch(g_reset_at_end){
+		case 1:
+			software_reset();
+			break;
+		case 2:
+			pre_fileselect(&g_autoexec[0]);
+			break;
+		case 0:
+		default:
+			break;
+	}
 	// Infinite loop
 	s=0;
-	if (g_reset_at_end) software_reset();
 	for(i=0;true;i++){
 		sleep_ms(50);
 		if (s) {

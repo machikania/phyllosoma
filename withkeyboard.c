@@ -74,9 +74,9 @@ void post_inifile(void){
 	sleep_ms(500);
 }
 
-void pre_fileselect(void){
+void pre_fileselect(unsigned char* str){
 	if (g_fileselect_no_keyboard) return; // File select (no keyboard found)
-	texteditor(); // Start editor, never come back
+	texteditor(str); // Start editor, never come back
 }
 
 int gamepad_buttons(void){

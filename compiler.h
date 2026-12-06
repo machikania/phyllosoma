@@ -504,7 +504,7 @@ int restore_statement(void);
 // withoutkeyboard.c
 // withkeyboard.c
 void post_inifile(void);
-void pre_fileselect(void);
+void pre_fileselect(unsigned char* str);
 int gamepad_buttons(void);
 int lib_inkey(int r0, int r1, int r2);
 int lib_input(int r0, int r1, int r2);
@@ -513,7 +513,7 @@ int check_break(void);
 int check_keypress(void);
 
 // editor.c
-void texteditor(void);
+void texteditor(unsigned char* startfile);
 
 // string.c
 int string_char(void);
