@@ -17,6 +17,8 @@
 #include "./interface/usbkeyboard.h"
 
 char g_autoexec[13]="MACHIKAP.BAS";
+static char g_lcdalign=-1;
+static char g_d_width=-1;
 
 void read_ini(void){
 	int i;
@@ -45,21 +47,29 @@ void read_ini(void){
 			g_autoexec[i]=0x00;
 		} else if (!strncmp(str,"VERTICAL",8)) {
 			set_lcdalign(VERTICAL);
+			g_lcdalign=VERTICAL;
 		} else if (!strncmp(str,"HORIZONTAL",10)) {
 			set_lcdalign(HORIZONTAL);
+			g_lcdalign=HORIZONTAL;
 		} else if (!strncmp(str,"LCD270TURN",10)) {
 			set_lcdalign(VERTICAL);
+			g_lcdalign=VERTICAL;
 		} else if (!strncmp(str,"LCD0TURN",8)) {
 			set_lcdalign(HORIZONTAL);
+			g_lcdalign=HORIZONTAL;
 		} else if (!strncmp(str,"LCD90TURN",9)) {
 			set_lcdalign(VERTICAL | LCD180TURN);
+			g_lcdalign=VERTICAL | LCD180TURN;
 		} else if (!strncmp(str,"LCD180TURN",10)) {
 			set_lcdalign(HORIZONTAL | LCD180TURN);
+			g_lcdalign=HORIZONTAL | LCD180TURN;
 		} else if (!strncmp(str,"LCDINVERT",9)) {
 			set_lcdalign(LCDINVERT);
+			g_lcdalign=LCDINVERT;
 		} else if ('1'<=str[5] && str[5]<='9' && !strncmp(str,"WIDTH",5)) {
 			sscanf(str+5,"%d",&g_scratch_int[0]);
 			lib_display(0,g_scratch_int[0],DISPLAY_WIDTH);
+			g_d_width=(char)g_scratch_int[0];
 		} else if (!strncmp(str,"ROTATEBUTTONS",13)) {
 			g_enable_button_rotation=1;
 		} else if (!strncmp(str,"NOROTATEBUTTONS",15)) {
@@ -207,6 +217,9 @@ int main() {
 			software_reset();
 			break;
 		case 2:
+			// Restore display settings and enter to editor
+			if (0<=g_lcdalign) set_lcdalign(g_lcdalign);
+			if (0<=g_d_width) lib_display(0,(int)g_d_width,DISPLAY_WIDTH);
 			pre_fileselect(&g_autoexec[0]);
 			break;
 		case 0:
