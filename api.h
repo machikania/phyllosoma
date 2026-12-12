@@ -23,6 +23,9 @@ unsigned char *fileselect(void);
 // api.c
 void fileselect_init(void);
 
+// withkeyboard.c
+void hitanykey(unsigned char m);
+
 //pico-sdmm.c
 void mmc_spi_init(void);
 

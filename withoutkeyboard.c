@@ -43,6 +43,10 @@ void pre_fileselect(unsigned char* str){
 	// Do nothing
 }
 
+void hitanykey(unsigned char m){
+	// Do nothing
+}
+
 int gamepad_buttons(void){
 	// Game pad not used by the mode without keyboard
 	return 0;

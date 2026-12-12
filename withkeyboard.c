@@ -79,6 +79,16 @@ void pre_fileselect(unsigned char* str){
 	texteditor(str); // Start editor, never come back
 }
 
+void hitanykey(unsigned char m){
+	if (g_fileselect_no_keyboard) return; // File select (no keyboard found)
+	setcursorcolor(7);
+	printstr("\nHit Any Key");
+	do usbkb_readkey();
+	while(vkey!=0);
+	inputchar();
+	reset_videomode(m,0);
+}
+
 int gamepad_buttons(void){
 	int i=0;
 	if (USB_PERIPHERAL_GAMEPAD!=g_usb_peripheral || !g_emulate_buttons) return 0;

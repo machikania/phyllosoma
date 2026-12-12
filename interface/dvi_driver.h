@@ -61,6 +61,8 @@ void set_lcdalign(unsigned char align); // Dummy
 void ntsc_changeclock(int s);
 void set_gvram(uint8_t *gvram_draw,uint8_t *gvram_disp);
 
+#define reset_videomode set_videomode
+
 extern volatile uint16_t drawcount;
 extern uint8_t TVRAM[]; // Textビデオメモリ
 extern uint8_t* GVRAM; // Graphicビデオメモリ

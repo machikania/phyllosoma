@@ -2796,9 +2796,6 @@ void texteditor(unsigned char* startfile){
 			printchar('\n');
 			if(filesystemretry()) break; //リトライを促す、あきらめたら抜ける
 		}
-		setcursorcolor(COLOR_NORMALTEXT);
-		printstr((unsigned char *)Message1); //Hit Any Key
-		inputchar(); //1文字入力待ち
 	}
 	//実行時生成一時ファイルがあった場合は読み込む
 	else if(f_open(&Fil, WORKDIRFILE, FA_READ)==FR_OK){
