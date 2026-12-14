@@ -442,6 +442,8 @@ extern unsigned char g_user_age;
 
 extern char g_use_core0_for_playwave;
 
+extern char g_noeditorcolor;
+
 // USB peripheral derection
 extern unsigned char g_usb_peripheral;
 #define USB_PERIPHERAL_NONE     0
@@ -505,6 +507,7 @@ int restore_statement(void);
 // withkeyboard.c
 void post_inifile(void);
 void pre_fileselect(unsigned char* str);
+void hitanykey(unsigned char m);
 int gamepad_buttons(void);
 int lib_inkey(int r0, int r1, int r2);
 int lib_input(int r0, int r1, int r2);

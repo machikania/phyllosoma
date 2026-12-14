@@ -606,7 +606,7 @@ void redraw(){
 			vp++;
 		}
 	}
-	if(!PICODVI) return; //NTSCでは色分けしない
+	if(g_noeditorcolor) return; //予約語の色付けしない
 
 	// BASIC予約語に色付け
 	int i=0; //検索テキスト文字数

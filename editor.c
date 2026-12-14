@@ -608,6 +608,11 @@ void redraw(){
 			vp++;
 		}
 	}
+	if(g_noeditorcolor){
+		//予約語の色付けしない
+		if(written) textredraw(); //液晶に出力
+		return;
+	}
 
 	// BASIC予約語に色付け
 	int i=0; //検索テキスト文字数

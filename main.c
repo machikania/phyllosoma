@@ -131,6 +131,8 @@ void read_ini(void){
 		} else if (!strncmp(str,"CORE0WAVE",9)) {
 			g_use_core0_for_playwave=1;
 			// Note that "CORE1WAVE" is ignored
+		} else if (!strncmp(str,"NOEDITORCOLOR",13)) {
+			g_noeditorcolor=1;
 		}
 	}
 	// Close file
