@@ -92,6 +92,9 @@ $uf2s[]=array('pico'=>'pico2','debug'=>0,'build'=>'pico_restouch','uf2'=>'machik
 $uf2s[]=array('pico'=>'pico2','debug'=>0,'build'=>'pico_restouch','uf2'=>'machikania-rt/pico2_restouch/phyllosoma_kb.uf2');
 $uf2s[]=array('pico'=>'pico2w','debug'=>0,'build'=>'pico_restouch','uf2'=>'machikania-rt/pico2_w_restouch/phyllosoma.uf2');
 $uf2s[]=array('pico'=>'pico2w','debug'=>0,'build'=>'pico_restouch','uf2'=>'machikania-rt/pico2_w_restouch/phyllosoma_kb.uf2');
+// rp2350_pizero
+$uf2s[]=array('pico'=>'pico2','debug'=>0,'build'=>'rp2350_pizero','uf2'=>'machikania-pz/rp2350_pizero/puerulus.uf2');
+$uf2s[]=array('pico'=>'pico2','debug'=>0,'build'=>'rp2350_pizero','uf2'=>'machikania-pz/rp2350_pizero/puerulus_kb.uf2');
 
 // Initiations
 $curdir=getcwd();
