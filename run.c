@@ -211,7 +211,7 @@ int machikania_snprintf(char *buffer, int n, const char *format_string, float fl
 	asm("mov r7,r1");
 	asm("mov r0,sp");
 	asm("movs r1,#7");
-	asm("bics r0,r1");
+	asm("bic r0,r1");
 	asm("mov sp,r0");
 	asm("mov r0,r6");
 	asm("mov r1,r7");
