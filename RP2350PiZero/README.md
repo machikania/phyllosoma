@@ -1,6 +1,6 @@
 # phyllosoma
 MachiKania type PU (aka MachiKania Puerulus) for Waveshare RP2350-PiZero (hereafter referred to as RP2350-PiZero). MachiKania Puerulus for RP2350-PiZero has a video output for HDMI monitor.  
-![photo.png](photo.png)
+![photo.jpg](photo.jpg)
 
 ## MachiKania Phyllosoma
 MachiKania Phyllosoma is a BASIC compiler for ARMv6-M, especially for Raspberry Pi Pico.
