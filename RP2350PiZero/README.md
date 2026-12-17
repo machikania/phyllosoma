@@ -69,8 +69,8 @@ GP45 DVI-SCL / (ADC5)
 GP46 DVI-CEC / (ADC6)
 GP47 (PSRAM-CS) / (ADC7)
 ```
-![RP2350-PiZero_pin.png](RP2350-PiZero_pin.png)
-For more details on the pin layout of the RP2350-PiZero, please refer to [Waveshare's wiki site](https://https://www.waveshare.com/wiki/RP2350-PiZero).
+![RP2350-PiZero_pin.png](RP2350-PiZero_pin.png)  
+For more details on the pin layout of the RP2350-PiZero, please refer to [Waveshare's wiki site](https://www.waveshare.com/wiki/RP2350-PiZero).
 
 ## Using Keyboard
 The puerulus_kb.uf2 firmware supports using USB keyboard. Connect the USB keyboard to Type-C socket of RP2350-PiZero through an USB-OTG cable with power port.
