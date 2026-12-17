@@ -6,7 +6,7 @@ MachiKania type P (aka MachiKania Phyllosoma) for Waveshare RP2350-LCD-1.47 (her
 MachiKania Phyllosoma is a BASIC compiler for ARMv6-M, especially for Raspberry Pi Pico.
 
 ## how to compile 
-cmake and make. The pico-sdk (ver 2.2.0 is confirmed for building) with all submodules (execute "Submodule Update" for git clone) is required. In config.cmake, select configuration option to build by enabling "set()" command. Currently, there is following option:  
+cmake and make. The pico-sdk (ver 2.3.0 is confirmed for building) with all submodules (execute "Submodule Update" for git clone) is required. In config.cmake, select configuration option to build by enabling "set()" command. Currently, there is following option:  
   
 1. set(MACHIKANIA_BUILD rp2350_lcd_1_47)  
 
