@@ -1,4 +1,4 @@
-　　　　　　　　　　　　　　　　　　　　　　　　　　2026.9.19
+　　　　　　　　　　　　　　　　　　　　　　　　　　2026.12.26
 　BASIC Execution Environment Open Platform for Raspberry Pi Pico
 　　　　　　　　MachiKania type P
 　　　　　　　　　　　　　　　　　　　　　by KenKen & Katsumi
@@ -236,3 +236,11 @@ Phyllosoma 1.71/KM-1513 (2026.9.19)
 　Fixed a compilation error that occurred when a space was inserted between the "&" operator and a variable name.
 　Added HUB75LIB to the class library for controlling HUB75-connected LED displays.
 　Migrated the build SDK to pico-SDK version 2.3.0.
+
+Phyllosoma 1.72/KM-1514 (2026.12.26)
+　Added a feature to reboot using SYSTEM(202).
+　Added a feature to bypass automatic BASIC program execution by pressing the ESC key.
+　Added a feature to launch the editor after an auto-run BASIC program finishes when a keyboard is connected.
+　Added a setting to execute the PLAYWAVE statement via a Core 0 timer interrupt.
+　Changed USB keyboard detection at startup from Core 1 to Core 0.
+　Revised the stack area for floating-point operations.
