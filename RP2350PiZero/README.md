@@ -1,4 +1,4 @@
-# phyllosoma
+# puerulus
 MachiKania type PU (aka MachiKania Puerulus) for Waveshare RP2350-PiZero (hereafter referred to as RP2350-PiZero). MachiKania Puerulus for RP2350-PiZero has a video output for HDMI monitor.  
 ![photo.jpg](photo.jpg)
 
