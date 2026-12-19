@@ -330,5 +330,5 @@ Puerulus 1.72/KM-1514 (2026.12.26)
 　Added a feature to launch the editor after an auto-run BASIC program finishes when a keyboard is connected.
 　Added a setting to execute the PLAYWAVE statement via a Core 0 timer interrupt.
 　Changed USB keyboard detection at startup from Core 1 to Core 0.
-　Revised the stack area for floating-point operations.
+　Revised the stack area for floating-point printings.
 　Implemented syntax highlighting for reserved words in the MachiKania type PU editor, along with a setting to disable it.
