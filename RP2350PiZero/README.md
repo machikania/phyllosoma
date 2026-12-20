@@ -2,8 +2,8 @@
 MachiKania type PU (aka MachiKania Puerulus) for Waveshare RP2350-PiZero (hereafter referred to as RP2350-PiZero). MachiKania Puerulus for RP2350-PiZero has a video output for HDMI monitor.  
 ![photo.jpg](photo.jpg)
 
-## MachiKania Phyllosoma
-MachiKania Phyllosoma is a BASIC compiler for ARMv6-M, especially for Raspberry Pi Pico.
+## MachiKania Puerulus
+MachiKania Puerulus is a BASIC compiler for ARMv6-M, especially for Raspberry Pi Pico.
 
 ## how to compile 
 cmake and make. The pico-sdk (ver 2.3.0 is confirmed for building) with all submodules (execute "Submodule Update" for git clone) is required. In config.cmake, select configuration option to build by enabling "set()" command. Currently, there is following option:  
@@ -13,7 +13,7 @@ cmake and make. The pico-sdk (ver 2.3.0 is confirmed for building) with all subm
 Add "-DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350-arm-s" parameter to execute cmake, then execute make.  
 
 ## License
-Most of codes (written in C) are provided with LGPL 2.1 license, but some codes are provided with the other licenses. See the comment of each file.
+Most of codes (written in C) are provided with LGPL 2.1 license, but some codes are provided with the other licenses. See the comment of each file. The files in libdvi directory that came from [the project PicoDVI](https://github.com/Wren6991/PicoDVI) are provided under the BSD 3-Clause License.
 
 ## Port assignment
 The I/O ports are assigned as follows (note that the GP28-GP40 are not connected to 40 pin GPIO header):
