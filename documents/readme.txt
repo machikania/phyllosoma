@@ -214,6 +214,9 @@ MACHIKAP.INI
 　PHOTO.BAS
 　　BMPファイルを液晶表示するプログラム
 
+　POLYGON.BAS
+　　ポリゴン表示サンプルプログラム
+
 　RAYTRACE.BAS
 　　レイトレーシングプログラム
 

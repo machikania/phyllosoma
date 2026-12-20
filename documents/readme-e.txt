@@ -214,6 +214,9 @@ MACHIKAP.INI
 　PHOTO.BAS
 　　Program to display BMP files on LCD
 
+　POLYGON.BAS
+　　Polygon Display Sample Program
+
 　RAYTRACE.BAS
 　　Ray tracing program
 
