@@ -13,7 +13,7 @@ YD-RP2040 + ILI9341 LCD + MMC
 
 ## pico_ili9488.h
 Raspberry Pi Pico + ILI9488 LCD + MMC  
-YD-RP2040 + ILI9341 LCD + MMC
+YD-RP2040 + ILI9488 LCD + MMC
 
 ## pico_st7789.h
 Raspberry Pi Pico + ST7789 LCD + MMC  
