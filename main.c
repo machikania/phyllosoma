@@ -80,6 +80,8 @@ void read_ini(void){
 			g_reset_at_end=0;
 		} else if (!strncmp(str,"RESETATEND",10)) {
 			g_reset_at_end=1;
+		} else if (!strncmp(str,"EDITORATEND",11)) {
+			g_reset_at_end=2;
 		} else if (!strncmp(str,"STARTWAIT=",10)) {
 			sscanf(str+10,"%d",&g_wait_at_begin);
 			if (g_wait_at_begin<500) g_wait_at_begin=500;
@@ -126,6 +128,11 @@ void read_ini(void){
 		} else if (!strncmp(str,"AGE=",4)) {
 			sscanf(str+4,"%d",&i);
 			g_user_age=i;
+		} else if (!strncmp(str,"CORE0WAVE",9)) {
+			g_use_core0_for_playwave=1;
+			// Note that "CORE1WAVE" is ignored
+		} else if (!strncmp(str,"NOEDITORCOLOR",13)) {
+			g_noeditorcolor=1;
 		}
 	}
 	// Close file
@@ -162,11 +169,11 @@ int main() {
 	post_inifile();
 	
 	// Get filename to compile
-	if (file_exists(g_autoexec) && gpio_get(GPIO_KEYSTART)) {
+	if (file_exists(g_autoexec) && gpio_get(GPIO_KEYSTART) && !lib_inkey(27,0,0)) {
 		str=&g_autoexec[0];
 	} else {
 		// Open text editor if USB keyboard mode
-		pre_fileselect();
+		pre_fileselect(NULL);
 		// Open file selector
 		str=fileselect();
 	}
@@ -184,6 +191,7 @@ int main() {
 	printint(time_us_32()-s);
 	printstr(" micro seconds spent for compiling\n");
 	printstr("\n");
+	unsigned char vmode=get_videomode();
 	// Show dump
 	// dump();
 	// Dump RAM area to a file
@@ -196,9 +204,21 @@ int main() {
 	}
 	// Show dump
 	//dump_variables();
+	// Reset, editor, or infinite loop
+	switch(g_reset_at_end){
+		case 1:
+			software_reset();
+			break;
+		case 2:
+			hitanykey(vmode);
+			pre_fileselect(&g_autoexec[0]);
+			break;
+		case 0:
+		default:
+			break;
+	}
 	// Infinite loop
 	s=0;
-	if (g_reset_at_end) software_reset();
 	for(i=0;true;i++){
 		sleep_ms(50);
 		if (s) {

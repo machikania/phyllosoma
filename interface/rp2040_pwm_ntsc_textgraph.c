@@ -523,3 +523,7 @@ void set_gvram(uint8_t *gvram_draw,uint8_t *gvram_disp){
 	GVRAM=gvram_draw;
 	GVRAM_DISP=gvram_disp;
 }
+
+int get_videomode(void){
+	return videomode;
+}

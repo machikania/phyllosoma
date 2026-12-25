@@ -24,6 +24,10 @@
 #define MONITOR_TYPE "LCD"
 #endif
 
+#ifndef PICODVI
+#define PICODVI 0
+#endif
+
 #ifdef PICO_PLATFORM_RP2350
 #define RP2040 0
 #define RP2350 1
@@ -32,8 +36,8 @@
 #define RP2350 0
 #endif
 
-#define SYSVER2 "1.7.1.0"
-#define BASVER "KM-1513"
+#define SYSVER2 "1.7.2.0"
+#define BASVER "KM-1514"
 
 #define INTRODUCE_MACHIKANIA \
 	"MachiKania BASIC System\n"\

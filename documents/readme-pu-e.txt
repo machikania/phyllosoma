@@ -1,4 +1,4 @@
-　　　　　　　　　　　　　　　　　　　　　　　　　　2026.9.19
+　　　　　　　　　　　　　　　　　　　　　　　　　　2026.12.26
 　BASIC Execution Environment Open Platform for Raspberry Pi Pico
 　　　　　　　　MachiKania type PU
 　　　　　　　　　　　　　　　　　　　　　by KenKen & Katsumi
@@ -233,6 +233,9 @@ MACHIKAP.INI
 　PHOTO.BAS
 　　Program to display BMP files on LCD
 
+　POLYGON.BAS
+　　Polygon Display Sample Program
+
 　RAYTRACE.BAS
 　　Ray tracing program
 
@@ -314,7 +317,7 @@ Puerulus 1.70/KM-1512 (2026.6.20)
 　Added support for developing applications with age restrictions
 　Added the CLEAR statement
 
-Phyllosoma 1.71/KM-1513 (2026.9.19)
+Puerulus 1.71/KM-1513 (2026.9.19)
 　Added a confirmation prompt when creating a new program in the editor.
 　Fixed a compilation error that occurred when a space was inserted after a comma (",") in DIM and VAR statements.
 　Fixed a compilation error that occurred when a space was inserted between the "&" operator and a variable name.
@@ -322,3 +325,13 @@ Phyllosoma 1.71/KM-1513 (2026.9.19)
 　Updated the WGET class library, enabling the selection of more secure connection methods than before.
 　Added HUB75LIB to the class library for controlling HUB75-connected LED displays.
 　Migrated the build SDK to pico-SDK version 2.3.0.
+
+Puerulus 1.72/KM-1514 (2026.12.26)
+　Added an RP2350-PiZero version with DVI output support to MachiKania type PU.
+　Added a feature to reboot using SYSTEM(202).
+　Added a feature to bypass automatic BASIC program execution by pressing the ESC key.
+　Added a feature to launch the editor after an auto-run BASIC program finishes when a keyboard is connected.
+　Added a setting to execute the PLAYWAVE statement via a Core 0 timer interrupt.
+　Changed USB keyboard detection at startup from Core 1 to Core 0.
+　Revised the stack area for floating-point printings.
+　Implemented syntax highlighting for reserved words in the MachiKania type PU editor, along with a setting to disable it.

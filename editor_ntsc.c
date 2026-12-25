@@ -554,7 +554,7 @@ void redraw(){
 			//文字がある位置までサーチ
 			while(ix>=bp->n){
 				if(bp==bp1 && ix==ix1){
-					if(textmode!=TMODE_MONOTEXT){
+					if(textmode!=TMODE_MONOTEXT || PICODVI){
 						cl=COLOR_AREASELECTTEXT;
 					}
 					else{
@@ -568,7 +568,7 @@ void redraw(){
 			}
 			if(bp==NULL) break; //バッファ最終
 			if(bp==bp1 && ix==ix1){
-				if(textmode!=TMODE_MONOTEXT){
+				if(textmode!=TMODE_MONOTEXT || PICODVI){
 					cl=COLOR_AREASELECTTEXT;
 				}
 				else{
@@ -606,7 +606,135 @@ void redraw(){
 			vp++;
 		}
 	}
-	if(written) textredraw(); //液晶に出力
+	if(g_noeditorcolor) return; //予約語の色付けしない
+
+	// BASIC予約語に色付け
+	int i=0; //検索テキスト文字数
+	int inRemark=0; //REM文の中
+	int inQuotation=0; //引用符の中
+
+	// 画面上部外を検索
+	if(*TVRAM!=0){
+		// 画面外の行頭まで遡る
+		bp2=disptopbp;
+		ix2=disptopix;
+		while(1){
+			if(ix2==0){
+				if(bp2->prev==NULL) break;
+				bp2=bp2->prev;
+				ix2=bp2->n;
+				continue;
+			}
+			if(bp2->Buf[ix2-1]=='\n') break;
+			ix2--;
+		}
+		while(1){
+			while(ix2>=bp2->n){
+				if(bp2==disptopbp && ix2==disptopix) break; //画面先頭
+				bp2=bp2->next;
+				ix2=0;
+			}
+			if(bp2==disptopbp && ix2==disptopix) break; //画面先頭
+			ch=bp2->Buf[ix2++];
+			if(inQuotation){
+				if(ch==0x22) inQuotation=0;
+			}
+			else if(delimitercheck(ch)){
+				if(i<SEARCHTEXTMAX){
+					if(ch>='a' && ch<='z') searchtext[i]=ch-32;
+					else searchtext[i]=ch;
+				}
+				i++;
+			}
+			else{
+				// REM文チェック
+				if(i==3 && searchtext[0]=='R' && searchtext[1]=='E' && searchtext[2]=='M'){
+					inRemark=1;
+					i=0;
+					break;
+				}
+				if(ch==0x22) inQuotation=1; // 引用符チェック
+				i=0;
+			}
+		}
+	}
+
+	// 画面先頭から検索
+	for(vp=TVRAM;vp<TVRAM+WIDTH_X*EDITWIDTHY;vp++){
+		ch=*vp;
+		if(inRemark){
+			if(ch!=0 && *(vp+attroffset)!=COLOR_AREASELECTTEXT) *(vp+attroffset)=COLOR_REMARKTEXT;
+		}
+		else if(inQuotation){
+			if(ch!=0 && *(vp+attroffset)!=COLOR_AREASELECTTEXT) *(vp+attroffset)=COLOR_QUOATTEXT;
+			if(ch==0x22) inQuotation=0;
+		}
+		else if(delimitercheck(ch)){
+			if(i<SEARCHTEXTMAX){
+				if(ch>='a' && ch<='z') searchtext[i]=ch-32;
+				else searchtext[i]=ch;
+			}
+			i++;
+		}
+		else{
+			// REM文チェック
+			if(i==3 && searchtext[0]=='R' && searchtext[1]=='E' && searchtext[2]=='M'){
+				inRemark=1;
+			}
+			else if(ch==0x22){
+				// 引用符チェック
+				inQuotation=1;
+				if(*(vp+attroffset)!=COLOR_AREASELECTTEXT) *(vp+attroffset)=COLOR_QUOATTEXT;
+			}
+			if(i>0 && i<=SEARCHTEXTMAX){
+				if(check_if_reserved(searchtext,i)){
+					// 予約語に色付け
+					unsigned char * vp2=vp-i+attroffset;
+					if(vp2<TVRAM+attroffset) vp2=TVRAM+attroffset;
+					for(;vp2<vp+attroffset;vp2++){
+						if(*vp2!=COLOR_AREASELECTTEXT){
+							if(inRemark) *vp2=COLOR_REMARKTEXT;
+							else *vp2=COLOR_RESERVEDWORD;
+						}
+					}
+				}
+			}
+			i=0;
+		}
+		if(ch==0){
+			// 改行とみなす
+			inRemark=0;
+			inQuotation=0;
+		}
+	}
+
+	// 画面下部外を検索
+	if(i>0){
+		vp-=i;
+		while(i<=SEARCHTEXTMAX){
+			while(ix>=bp->n){
+				bp=bp->next;
+				ix=0;
+				if(bp==NULL) break;
+			}
+			if(bp==NULL) break; //バッファ最終
+			ch=bp->Buf[ix++];
+			if(delimitercheck(ch)){
+				if(i<SEARCHTEXTMAX) searchtext[i]=ch;
+				i++;
+			}
+			else break;
+		}
+		if(i<=SEARCHTEXTMAX){
+			if(check_if_reserved(searchtext,i)){
+				// 予約語に色付け
+				for(vp=vp+attroffset;vp<TVRAM+WIDTH_X*EDITWIDTHY+attroffset;vp++){
+					if(*vp!=COLOR_AREASELECTTEXT) *vp=COLOR_RESERVEDWORD;
+				}
+			}
+		}
+	}
+
 }
 
 //カーソルを1つ前に移動
@@ -2230,7 +2358,7 @@ void run(int test){
 	do usbkb_readkey(); //キーバッファが空になるまで読み出し
 	while(vkey!=0);
 	inputchar(); //1文字入力待ち
-	init_palette();	//カラーパレット初期化
+	init_palette_editor();	//カラーパレット初期化
 	//画面モードを戻す
 	set_videomode(widthmode,0);
 	clearscreen();
@@ -2315,7 +2443,7 @@ void displaybottomline(void){
 	p=cursor; //カーソル位置の退避
 	c=cursorcolor;
 	if(shiftkeys() & CHK_SHIFT){
-		if(videomode!=VMODE_MONOTEXT){
+		if(videomode!=VMODE_MONOTEXT || PICODVI){
 			setcursor(0,WIDTH_Y-1,COLOR_BOTTOMLINE);
 			printstr("| NEW |     |WIDTH|TEST |");
 		}
@@ -2334,7 +2462,7 @@ void displaybottomline(void){
 		printnum(TBUFMAXSIZE-num);
 	}
 	else{
-		if(videomode!=VMODE_MONOTEXT){
+		if(videomode!=VMODE_MONOTEXT || PICODVI){
 			setcursor(0,WIDTH_Y-1,COLOR_BOTTOMLINE);
 			printstr("|LOAD |SAVE |HELP | RUN |");
 		}
@@ -2634,7 +2762,7 @@ void control_code_process(unsigned char k,unsigned char sh){
 	}
 }
 //テキストエディター本体
-void texteditor(void){
+void texteditor(unsigned char* startfile){
 	unsigned char k1,k2,sh;
 	FIL Fil;	 /* File object needed for each open file */
 	FRESULT fr;
@@ -2654,8 +2782,23 @@ void texteditor(void){
 	cwdpath[0]='/'; //カレントディレクトリをルートに設定
 	cwdpath[1]=0;
 
+	//ファイル指定あれば読み込む
+	if(startfile){
+		while(1){
+			if(f_chdir(cwdpath)==FR_OK && loadtextfile(startfile)==0){
+				strcpy(currentfile,startfile);
+				break;
+			}
+			setcursorcolor(COLOR_ERRORTEXT);
+			printstr("Cannot Load ");
+			printstr(cwdpath);
+			printstr(startfile);
+			printchar('\n');
+			if(filesystemretry()) break; //リトライを促す、あきらめたら抜ける
+		}
+	}
 	//実行時生成一時ファイルがあった場合は読み込む
-	if(f_open(&Fil, WORKDIRFILE, FA_READ)==FR_OK){
+	else if(f_open(&Fil, WORKDIRFILE, FA_READ)==FR_OK){
 		f_gets(cwdpath, PATHNAMEMAX, &Fil);
 		f_close(&Fil);
 		if(f_chdir(cwdpath)==FR_OK && loadtextfile(TEMPFILENAME)==0){
@@ -2687,9 +2830,15 @@ void texteditor(void){
 		setcursor(cx,cy,COLOR_NORMALTEXT);
 		getcursorchar(); //カーソル位置の文字を退避（カーソル点滅用）
 		blinkcursorchar(); //カーソル点滅させる
+		uint8_t oldshiftkey=0xff,newshiftkey;
 		while(1){
 			k1=usbkb_readkey(); //キーバッファから読み込み、k1:通常文字入力の場合ASCIIコード
-			displaybottomline(); //画面最下行にファンクションキー機能表示
+			newshiftkey=shiftkeys();
+			if(newshiftkey!=oldshiftkey){
+				//チラつき防止のため変化のあった時のみ表示更新する
+				displaybottomline(); //画面最下行にファンクションキー機能表示
+				oldshiftkey=newshiftkey;
+			}
 			if(vkey) break;  //キーが押された場合ループから抜ける
 			if(cursorbp1==NULL) gabagecollect1(); //1バイトガベージコレクション（範囲選択時はしない）
 			blinkcursorchar(); //カーソル点滅させる

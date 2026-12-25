@@ -2,8 +2,8 @@
 
 $version_p=array(
 	"Phyllosoma",
-	"1.7.1.0",
-	"KM-1513",
+	"1.7.2.0",
+	"KM-1514",
 );
 $version_pu=$version_p;
 $version_pu[0]="Puerulus";
@@ -29,6 +29,7 @@ $configs=array(
 	'./config/pico_w_restouch.h',
 	'./config/rp2350_lcd_1_47.h',
 	'./config/rp2350_lcd_2.h',
+	'./config/rp2350_pizero.h',
 );
 
 $num_checked=0;
@@ -39,6 +40,7 @@ check_dir('machikania-pc','machikania-pc');
 check_dir('machikania-rt','machikania-rt');
 check_dir('machikania-rl','machikania-rl');
 check_dir('machikania-rl2','machikania-rl2');
+check_dir('machikania-pz','machikania-pz');
 
 echo "Total $num_checked uf2 files were checked!\n";
 

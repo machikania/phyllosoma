@@ -98,7 +98,6 @@ static const unsigned char ROOTDIR[]="/";
 
 static unsigned char searchtext[SEARCHTEXTMAX]; //文字列検索用バッファ
 // 区切り文字チェック、区切り文字以外はTrueを返す
-#define delimitercheck(x) (x>='@' && x<='Z' || x>='a' && x<='z' || x=='_' || x>='0' && x<='9')
 
 //配列EDITORRAM[]内にサイズsizeの領域を確保し、先頭アドレスを返す
 //確保できない場合は、エラー表示し動作停止
@@ -608,6 +607,11 @@ void redraw(){
 			}
 			vp++;
 		}
+	}
+	if(g_noeditorcolor){
+		//予約語の色付けしない
+		if(written) textredraw(); //液晶に出力
+		return;
 	}
 
 	// BASIC予約語に色付け
@@ -2759,7 +2763,7 @@ void control_code_process(unsigned char k,unsigned char sh){
 	}
 }
 //テキストエディター本体
-void texteditor(void){
+void texteditor(unsigned char* startfile){
 	unsigned char k1,k2,sh;
 	FIL Fil;	 /* File object needed for each open file */
 	FRESULT fr;
@@ -2779,8 +2783,23 @@ void texteditor(void){
 	cwdpath[0]='/'; //カレントディレクトリをルートに設定
 	cwdpath[1]=0;
 
+	//ファイル指定あれば読み込む
+	if(startfile){
+		while(1){
+			if(f_chdir(cwdpath)==FR_OK && loadtextfile(startfile)==0){
+				strcpy(currentfile,startfile);
+				break;
+			}
+			setcursorcolor(COLOR_ERRORTEXT);
+			printstr("Cannot Load ");
+			printstr(cwdpath);
+			printstr(startfile);
+			printchar('\n');
+			if(filesystemretry()) break; //リトライを促す、あきらめたら抜ける
+		}
+	}
 	//実行時生成一時ファイルがあった場合は読み込む
-	if(f_open(&Fil, WORKDIRFILE, FA_READ)==FR_OK){
+	else if(f_open(&Fil, WORKDIRFILE, FA_READ)==FR_OK){
 		f_gets(cwdpath, PATHNAMEMAX, &Fil);
 		f_close(&Fil);
 		if(f_chdir(cwdpath)==FR_OK && loadtextfile(TEMPFILENAME)==0){

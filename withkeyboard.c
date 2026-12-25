@@ -43,10 +43,10 @@ void post_inifile(void){
 	}
     printstr("Init USB OK\n");
 	start_core1();
-	request_core1_callback(usbk_polling_handler);
 	// Waiting for USB keyboard connected
 	t=time_us_32();
 	while(!usbkb_mounted()) {
+		usbkb_polling();
 		sleep_ms(16);
 		if (!g_wait_for_keyboard) continue;
 		if (g_wait_for_keyboard*1000<time_us_32()-t) {
@@ -56,6 +56,7 @@ void post_inifile(void){
 			return;
 		}
 	}
+	request_core1_callback(usbk_polling_handler);
 
 	switch(getVidPid()){
 		case 0x1209f800:
@@ -73,9 +74,19 @@ void post_inifile(void){
 	sleep_ms(500);
 }
 
-void pre_fileselect(void){
+void pre_fileselect(unsigned char* str){
 	if (g_fileselect_no_keyboard) return; // File select (no keyboard found)
-	texteditor(); // Start editor, never come back
+	texteditor(str); // Start editor, never come back
+}
+
+void hitanykey(unsigned char m){
+	if (g_fileselect_no_keyboard) return; // File select (no keyboard found)
+	setcursorcolor(7);
+	printstr("\nHit Any Key");
+	do usbkb_readkey();
+	while(vkey!=0);
+	inputchar();
+	reset_videomode(m,0);
 }
 
 int gamepad_buttons(void){

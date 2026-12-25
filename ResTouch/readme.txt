@@ -1,4 +1,4 @@
-　　　　　　　　　　　　　　　　　　　　　　　　　　2026.9.19
+　　　　　　　　　　　　　　　　　　　　　　　　　　2026.12.26
 　Raspberry Pi Pico用BASIC実行環境オープンプラットフォーム
 　　　　　　　　「MachiKania type P」
 　　　　　　　　　　　　　　　　　　　　　by KenKen & Katsumi
@@ -290,6 +290,9 @@ MACHIKAP.INI
 　PHOTO.BAS
 　　BMPファイルを液晶表示するプログラム
 
+　POLYGON.BAS
+　　ポリゴン表示サンプルプログラム
+
 　RAYTRACE.BAS
 　　レイトレーシングプログラム
 
@@ -348,3 +351,11 @@ Phyllosoma 1.71/KM-1513 (2026.9.19)
 　・クラスライブラリーのWGETを更新。以前よりセキュアーな接続方法を選択できるようになった。
 　・クラスライブラリーにHUB75接続のLEDディスプレイを制御するHUB75LIBを追加。
 　・ビルド用のSDKを、pico-SDK ver 2.3.0に移行。 
+
+Phyllosoma 1.72/KM-1514 (2026.12.26)
+　・SYSTEM(202)でリブートする機能を追加
+　・ESCキー入力でBASICプログラム自動実行を回避する機能を追加
+　・キーボード接続時、自動実行BASICプログラム終了後にエディタを起動する機能を追加
+　・PLAYWAVEステートメントをCore 0のタイマー割り込みで実行する設定を追加
+　・起動時のUSBキーボード検出をCore 1からCore 0に変更
+　・浮動小数点表示時のスタック領域の見直し

@@ -125,3 +125,5 @@ void lcd_spi_init_highspeed(void);
 
 void set_gvram(unsigned char *gvram_draw,unsigned char *gvram_disp);
 // Set drawing and displaying graphic-VRAM
+
+unsigned char get_videomode(void);

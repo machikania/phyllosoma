@@ -73,6 +73,14 @@ if (TARGET tinyusb_device)
 		hardware_dma	
 		hardware_clocks
 	)
+	if (MACHIKANIA_GRAPH_LIB STREQUAL "dvi_driver")
+		add_compile_definitions(PICO_PIO_USE_GPIO_BASE=1)
+		add_compile_definitions(DVI_DEFAULT_SERIAL_CONFIG=waveshare_rp2350_pizero)
+		add_compile_definitions(PUERULUS_DVI)
+		add_compile_definitions(DVI_N_TMDS_BUFFERS=0)
+		add_subdirectory(libdvi)
+		target_link_libraries(video_files libdvi)
+	endif()
 	
 	# Create wifi library
 	if (MACHIKANIA_WIFI STREQUAL "withwifi")
@@ -163,6 +171,7 @@ if (TARGET tinyusb_device)
 	
 	# set compile definitions
 	add_compile_definitions(PICO_CLOCK_ADJUST_PERI_CLOCK_WITH_SYS_CLOCK=1)
+	add_compile_definitions(MACHIKANIA_BUILD="${MACHIKANIA_BUILD}")
 	add_compile_definitions(MACHIKANIA_CONFIG="./config/${MACHIKANIA_BUILD}.h")
 	if (MACHIKANIA_DEBUG_MODE)
 		add_compile_definitions(MACHIKANIA_DEBUG_MODE)

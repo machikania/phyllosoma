@@ -52,6 +52,7 @@ extern unsigned int bgcolor; // バックグランドカラー
 extern int attroffset; // TVRAMのカラー情報エリア位置
 
 void lcd_display_init(void);
+void reset_videomode(unsigned char m, unsigned char *gvram);
 #define display_init() lcd_display_init()
 
 // Dummy functions not used for LCD

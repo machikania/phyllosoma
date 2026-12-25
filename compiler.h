@@ -10,6 +10,8 @@
 */
 
 //#define MACHIKANIA_DEBUG_MODE
+
+// See comments in memory.c for these numbers:
 #define TEMPVAR_NUMBER 10
 #define ALLOC_BLOCK_NUM 256
 
@@ -438,6 +440,10 @@ extern unsigned char g_emulate_button_array[6];
 
 extern unsigned char g_user_age;
 
+extern char g_use_core0_for_playwave;
+
+extern char g_noeditorcolor;
+
 // USB peripheral derection
 extern unsigned char g_usb_peripheral;
 #define USB_PERIPHERAL_NONE     0
@@ -471,6 +477,8 @@ int set_value_in_register(unsigned char r,int val);
 int compile_line(unsigned char* code);
 int instruction_is(unsigned char* instruction);
 int filename_strcmpi(const char *string1, const char *string2);
+int machikania_build_is_not(const char* build);
+int machikania_build_is(const char* build);
 
 // run.c
 void pre_run(void);
@@ -498,7 +506,8 @@ int restore_statement(void);
 // withoutkeyboard.c
 // withkeyboard.c
 void post_inifile(void);
-void pre_fileselect(void);
+void pre_fileselect(unsigned char* str);
+void hitanykey(unsigned char m);
 int gamepad_buttons(void);
 int lib_inkey(int r0, int r1, int r2);
 int lib_input(int r0, int r1, int r2);
@@ -507,7 +516,7 @@ int check_break(void);
 int check_keypress(void);
 
 // editor.c
-void texteditor(void);
+void texteditor(unsigned char* startfile);
 
 // string.c
 int string_char(void);
